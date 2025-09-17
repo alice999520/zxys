@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zxys.sys.mapper.DictItemMapper">
+
+    <resultMap id="BaseResultMap" type="com.zxys.sys.entity.DictItem">
+            <id property="id" column="ID" jdbcType="BIGINT"/>
+            <result property="typeCode" column="TYPE_CODE" jdbcType="VARCHAR"/>
+            <result property="itemCode" column="ITEM_CODE" jdbcType="VARCHAR"/>
+            <result property="itemName" column="ITEM_NAME" jdbcType="VARCHAR"/>
+            <result property="sortOrder" column="SORT_ORDER" jdbcType="INTEGER"/>
+            <result property="status" column="STATUS" jdbcType="TINYINT"/>
+            <result property="remark" column="REMARK" jdbcType="VARCHAR"/>
+            <result property="objectVersionNumber" column="OBJECT_VERSION_NUMBER" jdbcType="INTEGER"/>
+            <result property="creationDate" column="CREATION_DATE" jdbcType="TIMESTAMP"/>
+            <result property="creationBy" column="CREATION_BY" jdbcType="INTEGER"/>
+            <result property="lastUpdateDate" column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP"/>
+            <result property="lastUpdateBy" column="LAST_UPDATE_BY" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ID,TYPE_CODE,ITEM_CODE,
+        ITEM_NAME,SORT_ORDER,STATUS,
+        REMARK,OBJECT_VERSION_NUMBER,CREATION_DATE,
+        CREATION_BY,LAST_UPDATE_DATE,LAST_UPDATE_BY
+    </sql>
+</mapper>

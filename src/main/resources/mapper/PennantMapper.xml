@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zxys.pennant.mapper.PennantMapper">
+
+    <update id="allocationAll">
+        UPDATE pennant
+        SET FACTORY = #{dto.factory},ORDER_STATUS = 1
+        WHERE ORDER_DATE BETWEEN #{dto.startDate} AND #{dto.endDate};
+    </update>
+    <update id="flowStatusAll">
+        UPDATE pennant
+        SET ORDER_STATUS = #{dto.status}
+        WHERE ORDER_DATE BETWEEN #{dto.startDate} AND #{dto.endDate};
+    </update>
+
+    <select id="getUsersByFields" resultType="java.util.Map">
+        SELECT
+        <foreach collection="selectedFields" item="field" separator=",">
+            ${field}
+        </foreach>
+        FROM pennant
+        <where>
+            <if test="pennant.id != null">
+                AND ID = #{pennant.id}
+            </if>
+            <if test="pennant.orderDate != null">
+                AND ORDER_DATE = #{pennant.orderDate}
+            </if>
+            <if test="pennant.orderId != null">
+                AND ORDER_ID = #{pennant.orderId}
+            </if>
+            <if test="pennant.info != null">
+                AND INFO = #{pennant.info}
+            </if>
+            <if test="pennant.style != null">
+                AND STYLE = #{pennant.style}
+            </if>
+            <if test="pennant.fittings != null">
+                AND FITTINGS = #{pennant.fittings}
+            </if>
+            <if test="pennant.isRepeat != null">
+                AND IS_REPEAT = #{pennant.isRepeat}
+            </if>
+            <if test="pennant.count != null">
+                AND COUNT = #{pennant.count}
+            </if>
+            <if test="pennant.text != null">
+                AND TEXT = #{pennant.text}
+            </if>
+            <if test="pennant.remark != null">
+                AND REMARK = #{pennant.remark}
+            </if>
+            <if test="pennant.picture != null">
+                AND PICTURE = #{pennant.picture}
+            </if>
+            <if test="pennant.salesman != null">
+                AND SALESMAN = #{pennant.salesman}
+            </if>
+            <if test="pennant.salesmanId != null">
+                AND SALESMAN_ID = #{pennant.salesmanId}
+            </if>
+            <if test="pennant.pay != null">
+                AND PAY = #{pennant.pay}
+            </if>
+            <if test="pennant.cost != null">
+                AND COST = #{pennant.cost}
+            </if>
+            <if test="pennant.remarks != null">
+                AND REMARKS = #{pennant.remarks}
+            </if>
+            <if test="pennant.billInfo != null">
+                AND BILL_INFO = #{pennant.billInfo}
+            </if>
+            <if test="pennant.afterSaleSide != null">
+                AND AFTER_SALE_SIDE = #{pennant.afterSaleSide}
+            </if>
+            <if test="pennant.afterSalePay != null">
+                AND AFTER_SALE_PAY = #{pennant.afterSalePay}
+            </if>
+            <if test="pennant.creationDate != null">
+                AND CREATION_DATE = #{pennant.creationDate}
+            </if>
+            <if test="pennant.lastUpdateDate != null">
+                AND LAST_UPDATE_DATE = #{pennant.lastUpdateDate}
+            </if>
+            <if test="pennant.lastUpdateBy != null">
+                AND LAST_UPDATE_BY = #{pennant.lastUpdateBy}
+            </if>
+            <if test="pennant.deleted != null">
+                AND DELETED = #{pennant.deleted}
+            </if>
+            <if test="pennant.afterSales != null">
+                AND AFTER_SALES = #{pennant.afterSales}
+            </if>
+            <if test="pennant.factory != null">
+                AND FACTORY = #{pennant.factory}
+            </if>
+            <if test="pennant.lockStatus != null">
+                AND LOCK_STATUS = #{pennant.lockStatus}
+            </if>
+            <if test="pennant.deliveryId != null">
+                AND DELIVERY_ID = #{pennant.deliveryId}
+            </if>
+            <if test="pennant.delivery != null">
+                AND DELIVERY = #{pennant.delivery}
+            </if>
+            <if test="pennant.orderStatus != null">
+                AND ORDER_STATUS = #{pennant.orderStatus}
+            </if>
+            <if test="pennant.generalField1 != null">
+                AND GENERAL_FIELD1 = #{pennant.generalField1}
+            </if>
+            <if test="pennant.generalField2 != null">
+                AND GENERAL_FIELD2 = #{pennant.generalField2}
+            </if>
+            <if test="pennant.generalField3 != null">
+                AND GENERAL_FIELD3 = #{pennant.generalField3}
+            </if>
+            <if test="pennant.generalField4 != null">
+                AND GENERAL_FIELD4 = #{pennant.generalField4}
+            </if>
+            <if test="pennant.generalField5 != null">
+                AND GENERAL_FIELD5 = #{pennant.generalField5}
+            </if>
+        </where>
+    </select>
+
+</mapper>

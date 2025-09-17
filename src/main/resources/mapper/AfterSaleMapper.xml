@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zxys.aftersale.mapper.AfterSaleMapper">
+
+    <resultMap id="BaseResultMap" type="com.zxys.aftersale.entity.AfterSale">
+            <id property="id" column="ID" jdbcType="VARCHAR"/>
+            <result property="orderId" column="ORDER_ID" jdbcType="VARCHAR"/>
+            <result property="respPartyId" column="RESP_PARTY_ID" jdbcType="VARCHAR"/>
+            <result property="pay" column="PAY" jdbcType="DECIMAL"/>
+            <result property="remark" column="REMARK" jdbcType="VARCHAR"/>
+            <result property="isDeleted" column="IS_DELETED" jdbcType="INTEGER"/>
+            <result property="objectVersionNumber" column="OBJECT_VERSION_NUMBER" jdbcType="INTEGER"/>
+            <result property="creationDate" column="CREATION_DATE" jdbcType="TIMESTAMP"/>
+            <result property="creationBy" column="CREATION_BY" jdbcType="INTEGER"/>
+            <result property="lastUpdateDate" column="LAST_UPDATE_DATE" jdbcType="TIMESTAMP"/>
+            <result property="lastUpdateBy" column="LAST_UPDATE_BY" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        ID,ORDER_ID,RESP_PARTY_ID,
+        PAY,REMARK,IS_DELETED,
+        OBJECT_VERSION_NUMBER,CREATION_DATE,CREATION_BY,
+        LAST_UPDATE_DATE,LAST_UPDATE_BY
+    </sql>
+</mapper>

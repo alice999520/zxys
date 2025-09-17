@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zxys.role.mapper.RoleMapper">
+
+    <resultMap id="BaseResultMap" type="com.zxys.role.entity.Role">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="name" column="name" jdbcType="VARCHAR"/>
+            <result property="sn" column="sn" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,name,sn
+    </sql>
+    <select id="getRoleByUserId" resultType="com.zxys.role.entity.Role">
+        select id,name,sn from role left join user_role on role.id = user_role.role_id
+        where user_role.user_id = #{userId}
+    </select>
+</mapper>
